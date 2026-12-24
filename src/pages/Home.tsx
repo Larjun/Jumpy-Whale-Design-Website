@@ -45,7 +45,7 @@ export function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 1.2 }}
             >
-              Simracing Liveries
+              Sim Racing Liveries
             </m.h1>
             <m.p
               className="mt-6 max-w-md text-base text-muted-foreground"
@@ -53,7 +53,7 @@ export function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 1 }}
             >
-              Custom simracing liveries for iRacing, ACC, Le Mans Ultimate and more.
+              Custom sim racing liveries for iRacing, ACC, Le Mans Ultimate and more.
             </m.p>
             <m.div
               className="mt-10 flex flex-wrap justify-center gap-4"
@@ -75,13 +75,13 @@ export function Home() {
           <div className="mx-10 my-10">
             <h2 className="mb-5">AI Policy</h2>
             <p>
-              Generative AI will not be used to on the final product that is any livery distributed
-              or driven on track, unless the said AI happens to be an image of Italian Brainrot or
-              utterly cursed beyond human imagination like such Italian Brainrot, which case will be
-              used as Itasha. Everything else including regular decals, sponsors, design, anime
-              characters, memes, people and pets will be created by me or acquired through non
-              generative AI sources. I am firm believe of human ability and creating liveries is a
-              way to excersice my idea and passion for art and creation.
+              Generative AI will not be used on the final product, meaning any livery distributed or
+              driven on track, unless said AI happens to be an image of Italian Brainrot, or
+              something as utterly cursed beyond human imagination as Italian Brainrot, in which
+              case it will be used as an itasha. Everything else, including regular decals,
+              sponsors, design, anime characters, memes, people and pets, will be created by me or
+              acquired through non-generative AI sources. I am a firm believer in human ability, and
+              creating liveries is a way to exercise my ideas and passion for art and creation.
             </p>
           </div>
         </div>

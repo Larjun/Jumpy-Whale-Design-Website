@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { LIVERIES } from '@/lib/liverylist'
 import { ikSrcSet, ikUrl } from '@/lib/imagekit'
 import { Carousel } from '@/components/Carousel'
+import { NotFound } from '@/pages/NotFound'
 
 function Pill({ label, accent }: { label: string; accent?: boolean }) {
   return (
@@ -32,21 +33,7 @@ export function LiveryDetail() {
     return () => window.removeEventListener('keydown', onKey)
   }, [lightboxOpen])
 
-  if (!livery) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-center">
-          <p className="text-2xl font-semibold">Livery not found</p>
-          <Link
-            to="/liveries"
-            className="mt-4 inline-block text-sm text-muted-foreground underline"
-          >
-            Back to liveries
-          </Link>
-        </div>
-      </div>
-    )
-  }
+  if (!livery) return <NotFound what="Livery" />
 
   const allIndices = Array.from({ length: livery.photoCount }, (_, i) => i + 1)
   const orderedIndices = [

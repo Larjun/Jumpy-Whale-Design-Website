@@ -1,32 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Lenis from 'lenis'
-import { LIVERIES, LiveryTag } from '@/lib/liverylist'
+import { LIVERIES, filterLiveries } from '@/lib/liverylist'
 import { LiveryGrid } from '@/components/LiveryGrid'
-
-const GAME_FILTER_MAP: Record<string, LiveryTag> = {
-  acc: LiveryTag.ACC,
-  iracing: LiveryTag.IR,
-  lmu: LiveryTag.LMU,
-}
-
-const TEAM_FILTER_MAP: Record<string, LiveryTag> = {
-  mhr: LiveryTag.MHR,
-  srt: LiveryTag.SRT,
-  jwd: LiveryTag.JWD,
-}
-
-const GAME_LABELS: Record<string, string> = {
-  acc: 'ACC',
-  iracing: 'iRacing',
-  lmu: 'Le Mans Ultimate',
-}
-
-const TEAM_LABELS: Record<string, string> = {
-  mhr: 'Madhaus Racing',
-  srt: 'Soar-N Racing Team',
-  jwd: 'Jumpy Whale Design',
-}
+import { NotFound } from '@/pages/NotFound'
 
 const TEAM_GRADIENTS: Record<string, [string, string]> = {
   mhr: ['#3886c2', '#cb568b'],
@@ -54,22 +31,10 @@ export function Liveries() {
     }
   }, [])
 
-  let filteredLiveries = LIVERIES
-  let title = 'All Liveries'
-
-  if (filterType === 'game' && filterValue) {
-    const tag = GAME_FILTER_MAP[filterValue.toLowerCase()]
-    if (tag) {
-      filteredLiveries = LIVERIES.filter((l) => l.game === tag)
-      title = GAME_LABELS[filterValue.toLowerCase()] ?? filterValue
-    }
-  } else if (filterType === 'team' && filterValue) {
-    const tag = TEAM_FILTER_MAP[filterValue.toLowerCase()]
-    if (tag) {
-      filteredLiveries = LIVERIES.filter((l) => l.team === tag)
-      title = TEAM_LABELS[filterValue.toLowerCase()] ?? filterValue
-    }
-  }
+  const filter = filterLiveries(filterType, filterValue)
+  if (filterType && !filter) return <NotFound />
+  const filteredLiveries = filter?.liveries ?? LIVERIES
+  const title = filter?.name ?? 'All Liveries'
 
   const teamGradient =
     filterType === 'team' && filterValue ? TEAM_GRADIENTS[filterValue.toLowerCase()] : undefined

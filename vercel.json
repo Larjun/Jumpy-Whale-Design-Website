@@ -1,6 +1,7 @@
 {
   "rewrites": [
-    { "source": "/livery/:id", "destination": "/livery/:id/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/liveries", "destination": "/liveries/index.html" },
+    { "source": "/liveries/:type/:value", "destination": "/liveries/:type/:value/index.html" },
+    { "source": "/livery/:id", "destination": "/livery/:id/index.html" }
   ]
 }

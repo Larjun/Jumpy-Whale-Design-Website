@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import type { LiveryClassDef } from '@/lib/liverylist'
+import type { Livery } from '@/lib/liverylist'
 import { ikSrcSet, ikUrl } from '@/lib/imagekit'
 
 function LiveryCard({
@@ -44,7 +44,7 @@ function LiveryCard({
   )
 }
 
-export function LiveryGrid({ liveries, title }: { liveries: LiveryClassDef[]; title?: string }) {
+export function LiveryGrid({ liveries, title }: { liveries: Livery[]; title?: string }) {
   return (
     <section className="mx-auto w-[90%] pt-4 pb-32">
       {title && (

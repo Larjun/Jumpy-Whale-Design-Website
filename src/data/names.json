@@ -1,0 +1,21 @@
+{
+  "teams": {
+    "JWD": "Jumpy Whale Design",
+    "SRT": "Soar-N Racing Team",
+    "MHR": "Madhaus Racing",
+    "DTS": "DTS Academy",
+    "OOFS": "Out Of Fuel Simracing",
+    "OBDA": "OBDA",
+    "OTHER": "Other",
+    "NT": "No Team"
+  },
+  "games": {
+    "ACC": "Assetto Corsa Competizione",
+    "IR": "iRacing",
+    "LMU": "Le Mans Ultimate"
+  },
+  "filters": {
+    "game": { "acc": "ACC", "iracing": "IR", "lmu": "LMU" },
+    "team": { "mhr": "MHR", "srt": "SRT", "jwd": "JWD", "dts": "DTS" }
+  }
+}

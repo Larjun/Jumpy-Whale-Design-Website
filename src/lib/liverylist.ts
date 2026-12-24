@@ -1,8 +1,12 @@
 import csvText from '../livery_list.csv?raw'
+import names from '@/data/names.json'
 
-export type LiveryClassDef = {
+export type Livery = {
   id: number
   name: string
+  /** Team and game codes from the list, and the names to show for them. */
+  teamCode: string
+  gameCode: string
   team: string
   game: string
   isItasha: boolean
@@ -13,42 +17,10 @@ export type LiveryClassDef = {
   isFeatured: boolean
 }
 
-export const LiveryTag = {
-  SRT: 'Soar-N Racing Team',
-  IR: 'iRacing',
-  IRG: 'iRacing',
-  LMU: 'Le Mans Ultimate',
-  MHR: 'Madhaus Racing',
-  JWD: 'Jumpy Whale Design',
-  ACC: 'Assetto Corsa Competizione',
-  OBDA: 'OBDA',
-  NT: 'No Team',
-  Itasha: 'Itasha',
-  Meme: 'Meme',
-  DTS: 'DTS Academy',
-  OOFS: "Out Of Fuel Simracing"
-} as const
+const TEAMS: Record<string, string> = names.teams
+const GAMES: Record<string, string> = names.games
 
-export type LiveryTag = (typeof LiveryTag)[keyof typeof LiveryTag]
-
-const TEAM_MAP: Record<string, LiveryTag> = {
-  SRT: LiveryTag.SRT,
-  JWD: LiveryTag.JWD,
-  MHR: LiveryTag.MHR,
-  OBDA: LiveryTag.OBDA,
-  NT: LiveryTag.NT,
-  DTS: LiveryTag.DTS,
-  OOFS: LiveryTag.OOFS
-}
-
-const GAME_MAP: Record<string, LiveryTag> = {
-  IR: LiveryTag.IR,
-  IRG: LiveryTag.IR,
-  LMU: LiveryTag.LMU,
-  ACC: LiveryTag.ACC,
-}
-
-function parseLiveryCsv(csv: string): LiveryClassDef[] {
+function parseLiveryCsv(csv: string): Livery[] {
   const lines = csv.trim().split('\n')
   const headers = lines[0].split(',').map((h) => h.trim())
   return lines.slice(1).map((line) => {
@@ -57,8 +29,10 @@ function parseLiveryCsv(csv: string): LiveryClassDef[] {
     return {
       id: Number(row.id),
       name: row.name,
-      team: TEAM_MAP[row.team] ?? row.team,
-      game: GAME_MAP[row.game] ?? row.game,
+      teamCode: row.team,
+      gameCode: row.game,
+      team: TEAMS[row.team] ?? row.team,
+      game: GAMES[row.game] ?? row.game,
       isItasha: row.isItasha === 'TRUE',
       photoName: row.photoName,
       photoCount: Number(row.photoCount),
@@ -69,4 +43,17 @@ function parseLiveryCsv(csv: string): LiveryClassDef[] {
   })
 }
 
-export const LIVERIES: LiveryClassDef[] = parseLiveryCsv(csvText).sort((a, b) => b.id - a.id)
+/** Every livery, newest first. */
+export const LIVERIES: Livery[] = parseLiveryCsv(csvText).sort((a, b) => b.id - a.id)
+
+export type FilterType = keyof typeof names.filters
+
+/** The liveries and name for an address like /liveries/team/srt, or null if there is no such filter. */
+export function filterLiveries(type?: string, value?: string) {
+  const codes: Record<string, string> | undefined = names.filters[type as FilterType]
+  const code = codes?.[value?.toLowerCase() ?? '']
+  if (!code) return null
+  return type === 'game'
+    ? { name: GAMES[code], liveries: LIVERIES.filter((l) => l.gameCode === code) }
+    : { name: TEAMS[code], liveries: LIVERIES.filter((l) => l.teamCode === code) }
+}
