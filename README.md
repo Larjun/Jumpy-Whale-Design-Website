@@ -1,7 +1,7 @@
 # Jumpy Whale Design
 
-The livery gallery at [design.jumpywhale.com](https://design.jumpywhale.com). Built with React, Vite
-and Tailwind. Photos live on ImageKit.
+The livery gallery at [design.jumpywhale.com](https://design.jumpywhale.com). Built with React and
+Vite. Photos live on ImageKit.
 
 ## Run it
 
@@ -25,11 +25,14 @@ npm run format
 | -------------- | -------------------------------------------------------------- |
 | `id`           | The next number. It is also the address, such as `/livery/54`. |
 | `team`, `game` | A code from `src/data/names.json`                              |
+| `class`        | `HYPER` (Hypercar or GTP), `LMP3` or `GT3`                     |
 | `isItasha`     | `TRUE` or `FALSE`                                              |
 | `photoCount`   | How many photos there are                                      |
 | `link`         | Download page. Leave it empty if there isn't one.              |
 | `thumbnailImg` | Number of the photo to show first                              |
-| `isFeatured`   | `TRUE` shows it on the home page                               |
+| `isFeatured`   | `TRUE` shows it in the carousel on the home page               |
 
-For a new team, add its code and name to `src/data/names.json`. Add it under `filters` too if it
-should have its own page.
+The livery count, filters, tags and "More liveries" all update from this list.
+
+For a new team or class, add its code and name to `src/data/names.json`, and an address for it under
+`filters`.

@@ -1,80 +1,85 @@
-import { useEffect, useRef } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import Lenis from 'lenis'
-import { LIVERIES, filterLiveries } from '@/lib/liverylist'
-import { LiveryGrid } from '@/components/LiveryGrid'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { LiveryCard } from '@/components/LiveryCard'
+import {
+  FILTER_TYPES,
+  LIVERIES,
+  NO_FILTERS,
+  countText,
+  filterUrl,
+  filtersFromUrl,
+  label,
+  matches,
+  usedCodes,
+  type Filters,
+} from '@/lib/liverylist'
 import { NotFound } from '@/pages/NotFound'
 
-const TEAM_GRADIENTS: Record<string, [string, string]> = {
-  mhr: ['#3886c2', '#cb568b'],
-  srt: ['#AA032E', '#DAAD1F'],
-  jwd: ['#007fff', '#ff2680'],
-}
+const TITLES = { game: 'Game', team: 'Team', class: 'Class' }
 
+/** The gallery. The filters live in the address, so a filtered page can be shared. */
 export function Liveries() {
-  const { filterType, filterValue } = useParams<{ filterType?: string; filterValue?: string }>()
+  const { filterType, filterValue } = useParams()
+  const { search } = useLocation()
+  const navigate = useNavigate()
 
-  const lenisRef = useRef<Lenis | null>(null)
-  const rafRef = useRef<number | null>(null)
+  const filters = filtersFromUrl(filterType, filterValue, search)
+  if (!filters) return <NotFound />
 
-  useEffect(() => {
-    const lenis = new Lenis()
-    lenisRef.current = lenis
-    function raf(time: number) {
-      lenis.raf(time)
-      rafRef.current = requestAnimationFrame(raf)
-    }
-    rafRef.current = requestAnimationFrame(raf)
-    return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
-      lenis.destroy()
-    }
-  }, [])
-
-  const filter = filterLiveries(filterType, filterValue)
-  if (filterType && !filter) return <NotFound />
-  const filteredLiveries = filter?.liveries ?? LIVERIES
-  const title = filter?.name ?? 'All Liveries'
-
-  const teamGradient =
-    filterType === 'team' && filterValue ? TEAM_GRADIENTS[filterValue.toLowerCase()] : undefined
+  const shown = LIVERIES.filter((l) => matches(l, filters))
+  const change = (changes: Partial<Filters>) =>
+    navigate(filterUrl({ ...filters, ...changes }), { replace: true, state: { keepScroll: true } })
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {teamGradient ? (
-        <div
-          className="relative flex min-h-56 items-end pb-8"
-          style={{
-            background: `linear-gradient(135deg, ${teamGradient[0]}, ${teamGradient[1]})`,
-            width: '100vw',
-            marginLeft: 'calc(50% - 50vw)',
-            paddingLeft: 'calc(50vw - 50%)',
-            paddingRight: 'calc(50vw - 50%)',
-          }}
-        >
-          {/* Centered heading */}
-          <div className="w-full text-center">
-            <h1 className="text-10xl tracking-tight text-white">{title}</h1>
-            <p className="mt-1 text-sm text-white/60">{filteredLiveries.length} liveries</p>
-          </div>
+    <main className="wrap page">
+      <h1>Liveries</h1>
+      <div className="filters">
+        {FILTER_TYPES.map((type) => (
+          <label key={type}>
+            {TITLES[type]}
+            <select value={filters[type]} onChange={(e) => change({ [type]: e.target.value })}>
+              <option value="">All</option>
+              {usedCodes(type).map((code) => (
+                <option key={code} value={code}>
+                  {label(type, code)} (
+                  {LIVERIES.filter((l) => matches(l, { ...filters, [type]: code })).length})
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+        <label className="checkbox">
+          <input
+            type="checkbox"
+            checked={filters.itasha}
+            onChange={(e) => change({ itasha: e.target.checked })}
+          />
+          Itasha only
+        </label>
+      </div>
+
+      <div className="count">
+        <span role="status">{countText(shown.length)}</span>
+        {filterUrl(filters) !== '/liveries' && (
+          <button type="button" onClick={() => change(NO_FILTERS)}>
+            Clear filters
+          </button>
+        )}
+        {filters.game === 'IR' && (
+          <a href="https://www.tradingpaints.com/profile/1242280/Arjun-Lakshmi-Narasimhan2">
+            My Trading Paints profile
+          </a>
+        )}
+      </div>
+
+      {shown.length > 0 ? (
+        <div className="grid">
+          {shown.map((livery) => (
+            <LiveryCard key={livery.id} livery={livery} />
+          ))}
         </div>
       ) : (
-        <div className="mx-auto w-[90%] pt-12 pb-4">
-          <h1 className="mt-4 text-5xl tracking-widest text-brand-turquoise uppercase">{title}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{filteredLiveries.length} liveries</p>
-          {filterValue?.toLowerCase() === 'iracing' && (
-            <Link
-              to="https://www.tradingpaints.com/profile/1242280/Arjun-Lakshmi-Narasimhan2"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-block rounded-md bg-brand px-4 py-2 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand-dark"
-            >
-              View on Trading Paints
-            </Link>
-          )}
-        </div>
+        <p>No liveries match those filters.</p>
       )}
-      <LiveryGrid liveries={filteredLiveries} />
-    </div>
+    </main>
   )
 }

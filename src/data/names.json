@@ -14,8 +14,30 @@
     "IR": "iRacing",
     "LMU": "Le Mans Ultimate"
   },
+  "classes": {
+    "HYPER": "Hypercar / GTP",
+    "LMP3": "LMP3",
+    "GT3": "GT3"
+  },
   "filters": {
-    "game": { "acc": "ACC", "iracing": "IR", "lmu": "LMU" },
-    "team": { "mhr": "MHR", "srt": "SRT", "jwd": "JWD", "dts": "DTS" }
+    "game": {
+      "lmu": "LMU",
+      "acc": "ACC",
+      "iracing": "IR"
+    },
+    "team": {
+      "jwd": "JWD",
+      "srt": "SRT",
+      "mhr": "MHR",
+      "dts": "DTS",
+      "oofs": "OOFS",
+      "obda": "OBDA",
+      "other": "OTHER"
+    },
+    "class": {
+      "hypercar": "HYPER",
+      "lmp3": "LMP3",
+      "gt3": "GT3"
+    }
   }
 }

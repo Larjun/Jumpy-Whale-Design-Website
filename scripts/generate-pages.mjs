@@ -82,14 +82,16 @@ writePage('liveries/index.html', {
   photo: HOME_IMAGE,
 })
 
+const labels = { game: names.games, team: names.teams, class: names.classes }
 for (const [type, codes] of Object.entries(names.filters)) {
   for (const [slug, code] of Object.entries(codes)) {
     const matches = liveries.filter((l) => l[type] === code)
-    const name = names[`${type}s`][code]
+    if (!matches.length) continue
+    const name = labels[type][code]
     writePage(`liveries/${type}/${slug}/index.html`, {
       url: `/liveries/${type}/${slug}`,
       title: `${name} | Jumpy Whale Design`,
-      description: `${matches.length} ${name} liveries by Jumpy Whale Design.`,
+      description: `${matches.length} ${name} ${matches.length === 1 ? 'livery' : 'liveries'} by Jumpy Whale Design.`,
       photo: thumbnail(matches[0]),
     })
   }
