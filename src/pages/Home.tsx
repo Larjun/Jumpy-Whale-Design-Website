@@ -6,7 +6,7 @@ export function Home() {
   return (
     <main>
       <Hero />
-      <div className="wrap wrap--wide">
+      <div className="wrap">
         <section className="section">
           <h2>Featured</h2>
           <Featured />

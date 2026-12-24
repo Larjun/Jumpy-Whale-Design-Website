@@ -7,7 +7,7 @@ export function LiveryCard({ livery }: { livery: Livery }) {
     <Link to={`/livery/${livery.id}`} className="card">
       <Photo
         path={photoPath(livery)}
-        sizes="(min-width: 1290px) 403px, (min-width: 901px) 31vw, 46vw"
+        sizes="(min-width: 1500px) 23vw, (min-width: 901px) 31vw, 46vw"
       />
       <span className="card-text">
         <b>{livery.name}</b>

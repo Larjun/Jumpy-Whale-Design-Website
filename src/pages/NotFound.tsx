@@ -13,7 +13,7 @@ export function NotFound() {
       <img
         src={sahur1600}
         srcSet={`${sahur800} 800w, ${sahur1600} 1600w`}
-        sizes="(min-width: 1290px) 1240px, 96vw"
+        sizes="92vw"
         width={1600}
         height={900}
         alt="Ferrari with Tung Tung Tung Sahur, a wooden figure holding a bat, painted on the door"

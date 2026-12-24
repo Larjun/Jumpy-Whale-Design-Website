@@ -13,6 +13,8 @@
   --radius: 4px;
   --header: 65px;
   color-scheme: dark;
+  /* Keeps the scrollbar's space on short pages too, so the menu doesn't shift. */
+  scrollbar-gutter: stable;
 }
 
 /* Basics */
@@ -75,8 +77,14 @@ button {
 /* Layout */
 
 .wrap {
-  width: min(1240px, 100% - 48px);
+  width: calc(100% - 48px);
   margin-inline: auto;
+}
+/* The same margins on every page, lined up with the logo on the hero photo. */
+@media (min-width: 761px) {
+  .wrap {
+    width: 92%;
+  }
 }
 .section {
   margin-top: 80px;
@@ -90,12 +98,6 @@ button {
 }
 .page h1 {
   font-size: clamp(1.8rem, 3.4vw, 2.75rem);
-}
-/* Home lines up with the logo on the hero photo. */
-@media (min-width: 761px) {
-  .wrap--wide {
-    width: 92%;
-  }
 }
 @media (max-width: 900px) {
   .section {
@@ -267,7 +269,7 @@ button {
 }
 .hero-logo img {
   width: 100%;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.75)) drop-shadow(0 3px 10px rgb(0 0 0 / 0.6));
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.55)) drop-shadow(0 1px 4px rgb(0 0 0 / 0.4));
 }
 .hero-intro {
   width: max(82%, 167px);
@@ -682,6 +684,11 @@ button {
     gap: 24px 12px;
   }
 }
+@media (min-width: 1500px) {
+  .grid:not(.grid--more) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
 @media (max-width: 680px) {
   .grid--more {
     grid-template-columns: 1fr;
@@ -715,7 +722,9 @@ button {
 .viewer {
   position: relative;
 }
+/* Never taller than the window, so the whole photo can be seen at once. */
 .viewer .track img {
+  max-height: max(320px, 100svh - var(--header) - 48px);
   aspect-ratio: 16 / 9;
   background: var(--surface);
   object-fit: contain;
@@ -777,6 +786,11 @@ button {
   aspect-ratio: 16 / 9;
   background: var(--surface);
   object-fit: cover;
+}
+@media (min-width: 1500px) {
+  .thumbs {
+    grid-template-columns: repeat(8, 1fr);
+  }
 }
 @media (max-width: 900px) {
   .thumbs {

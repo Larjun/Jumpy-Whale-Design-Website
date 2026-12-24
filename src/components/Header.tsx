@@ -51,7 +51,7 @@ export function Header() {
 
   return (
     <header className="header" ref={header}>
-      <div className={isHome ? 'wrap wrap--wide header-bar' : 'wrap header-bar'}>
+      <div className="wrap header-bar">
         <Link
           to="/"
           className={isHome && !pastHero ? 'header-logo header-logo--hidden' : 'header-logo'}

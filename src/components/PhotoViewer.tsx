@@ -110,7 +110,7 @@ export function PhotoViewer({ name, photos: allPhotos }: SlidesProps) {
               key={path}
               path={path}
               large
-              sizes="(min-width: 1290px) 1240px, 96vw"
+              sizes="92vw"
               alt={`${name}, photo ${i + 1}`}
               loading={i === 0 ? 'eager' : 'lazy'}
               fetchPriority={i === 0 ? 'high' : 'auto'}
@@ -144,7 +144,7 @@ export function PhotoViewer({ name, photos: allPhotos }: SlidesProps) {
             >
               <Photo
                 path={path}
-                sizes="(min-width: 901px) 200px, 31vw"
+                sizes="(min-width: 1500px) 12vw, (min-width: 901px) 16vw, 31vw"
                 loading="eager"
                 onError={skip(path)}
               />
