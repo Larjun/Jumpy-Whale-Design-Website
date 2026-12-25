@@ -12,7 +12,8 @@ const dist = path.join(root, 'dist')
 const read = (file) => readFileSync(path.join(root, file), 'utf8')
 
 const SITE_URL = 'https://design.jumpywhale.com'
-const HOME_IMAGE = 'jwd_lmu_lilsniffer_1_3'
+/** The photo jwd_lmu_lilsniffer_1_3 with the logo on it. Pages about particular liveries use their own photo. */
+const HOME_IMAGE = `${SITE_URL}/share-image.jpg`
 
 const endpoint = read('.env').match(/VITE_IMAGEKIT_API_ENDPOINT\s*=\s*"?([^"\n]+)"?/)?.[1]
 if (!endpoint) throw new Error('VITE_IMAGEKIT_API_ENDPOINT not found in .env')
@@ -29,7 +30,8 @@ const liveries = lines
   })
   .sort((a, b) => b.id - a.id)
 
-const thumbnail = (livery) => `${livery.photoName}_${livery.thumbnailImg}`
+const thumbnail = (livery) =>
+  `${endpoint.replace(/\/$/, '')}/liveries/${livery.photoName}_${livery.thumbnailImg}.jpg?tr=w-1200,h-630,q-80,f-jpg`
 const escape = (text) =>
   text
     .replaceAll('&', '&amp;')
@@ -38,8 +40,7 @@ const escape = (text) =>
     .replaceAll('"', '&quot;')
 
 /** Fills the page's own tags into the built index.html and saves it. */
-function writePage(file, { url, title, description, photo }) {
-  const image = `${endpoint.replace(/\/$/, '')}/liveries/${photo}.jpg?tr=w-1200,h-630,q-80,f-jpg`
+function writePage(file, { url, title, description, image }) {
   const tags = [
     `<title>${escape(title)}</title>`,
     `<meta name="description" content="${escape(description)}" />`,
@@ -72,14 +73,14 @@ writePage('index.html', {
   url: '/',
   title: 'Jumpy Whale Design: Sim Racing Liveries',
   description: siteDescription,
-  photo: HOME_IMAGE,
+  image: HOME_IMAGE,
 })
 
 writePage('liveries/index.html', {
   url: '/liveries',
   title: 'All liveries | Jumpy Whale Design',
   description: `${liveries.length} sim racing liveries by Jumpy Whale Design.`,
-  photo: HOME_IMAGE,
+  image: HOME_IMAGE,
 })
 
 const labels = { game: names.games, team: names.teams, class: names.classes }
@@ -92,7 +93,7 @@ for (const [type, codes] of Object.entries(names.filters)) {
       url: `/liveries/${type}/${slug}`,
       title: `${name} | Jumpy Whale Design`,
       description: `${matches.length} ${name} ${matches.length === 1 ? 'livery' : 'liveries'} by Jumpy Whale Design.`,
-      photo: thumbnail(matches[0]),
+      image: thumbnail(matches[0]),
     })
   }
 }
@@ -102,14 +103,14 @@ for (const livery of liveries) {
     url: `/livery/${livery.id}`,
     title: `${livery.name} | Jumpy Whale Design`,
     description: `View photos on Jumpy Whale Design.`,
-    photo: thumbnail(livery),
+    image: thumbnail(livery),
   })
 }
 
 writePage('404.html', {
   title: 'Page not found | Jumpy Whale Design',
   description: siteDescription,
-  photo: HOME_IMAGE,
+  image: HOME_IMAGE,
 })
 
 console.log(`generate-pages: wrote pages for ${liveries.length} liveries, the filters and 404`)
