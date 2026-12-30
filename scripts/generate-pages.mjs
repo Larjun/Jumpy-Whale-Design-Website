@@ -107,6 +107,13 @@ for (const livery of liveries) {
   })
 }
 
+writePage('privacy/index.html', {
+  url: '/privacy',
+  title: 'Privacy | Jumpy Whale Design',
+  description: "What this site counts when you visit, and what it doesn't.",
+  image: HOME_IMAGE,
+})
+
 writePage('404.html', {
   title: 'Page not found | Jumpy Whale Design',
   description: siteDescription,

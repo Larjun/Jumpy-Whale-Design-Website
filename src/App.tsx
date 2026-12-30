@@ -8,6 +8,7 @@ import { Home } from '@/pages/Home'
 import { Liveries } from '@/pages/Liveries'
 import { LiveryDetail } from '@/pages/LiveryDetail'
 import { NotFound } from '@/pages/NotFound'
+import { Privacy } from '@/pages/Privacy'
 
 /** Matches the titles that scripts/generate-pages.mjs writes into the built HTML. */
 function pageTitle(pathname: string) {
@@ -18,6 +19,7 @@ function pageTitle(pathname: string) {
     const filters = filtersFromUrl(a, b, '')
     if (filters) name = a ? label(a as FilterType, filters[a as FilterType]) : 'All liveries'
   }
+  if (section === 'privacy' && !a) name = 'Privacy'
   if (section === 'livery') name = LIVERIES.find((l) => String(l.id) === a)?.name
   return `${name ?? 'Page not found'} | Jumpy Whale Design`
 }
@@ -38,6 +40,7 @@ function App() {
         <Route path="/liveries" element={<Liveries />} />
         <Route path="/liveries/:filterType/:filterValue" element={<Liveries />} />
         <Route path="/livery/:id" element={<LiveryDetail />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

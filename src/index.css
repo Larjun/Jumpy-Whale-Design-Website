@@ -817,6 +817,33 @@ button {
   object-fit: contain;
 }
 
+/* Privacy */
+
+.privacy-intro {
+  margin-block: 12px 28px;
+  color: var(--muted);
+}
+.privacy {
+  display: grid;
+  gap: 28px 56px;
+}
+.privacy h2 {
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+.privacy p {
+  max-width: 64ch;
+}
+.privacy a:hover,
+.footer a:hover {
+  color: var(--main);
+}
+@media (min-width: 761px) {
+  .privacy {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+
 /* 404 */
 
 .not-found {
