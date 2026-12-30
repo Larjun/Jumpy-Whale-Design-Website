@@ -27,7 +27,7 @@ export function Privacy() {
         <div>
           <h2>Questions</h2>
           <p>
-            <a href="mailto:d.arj.guy01@gmail.com">Email me</a> and I’ll answer.
+            Email <a href="mailto:d.arj.guy01@gmail.com">d.arj.guy01@gmail.com</a> and I’ll answer.
           </p>
         </div>
       </div>
